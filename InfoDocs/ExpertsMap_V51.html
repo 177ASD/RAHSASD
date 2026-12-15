@@ -69,7 +69,8 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background:
 .legend-icon { width: 18px; height: 18px; margin-right: 8px; display: flex; align-items: center; justify-content: center; }
 .legend-circle { width: 15px; height: 15px; border-radius: 50%; background: #6137E5; border: 1px solid #fff; box-shadow: 0 0 0 1px #6137E5; color: #fff; font-size: 7px; font-weight: bold; display: flex; align-items: center; justify-content: center; }
 .legend-circle.empty { background: #B7A5E8; box-shadow: 0 0 0 1px #B7A5E8; opacity: 0.5; }
-.legend-line { width: 18px; height: 2px; background: #8d6e63; margin-right: 8px; }
+.legend-line { width: 18px; height: 1px; background: #38B8F3; margin-right: 8px; }
+
 .legend-copyright { margin-top: 8px; font-size: 8px; color: #bcaaa4; text-align: right; font-family: monospace; }
 .dist-label { font-size: 13px; font-weight: bold; color: #2196f3; background: none; border: none; padding: 0; border-radius: 0; box-shadow: none; white-space: nowrap; text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff; transform: translate(-50%, -50%); }
 .custom-marker { border-radius: 50%; box-shadow: 0 2px 6px rgba(0,0,0,0.25); display: flex; align-items: center; justify-content: center; font-family: sans-serif; transition: all 0.3s ease; overflow: hidden; }
@@ -455,12 +456,12 @@ const radiusMeters = 120000;
 
 for (let r = 40000; r < radiusMeters; r += 40000) {
 L.circle([centerLat, centerLng], {
-radius: r, color: '#8D6E63', fillColor: 'transparent', weight: 1, opacity: 0.5, dashArray: '10, 10'
+radius: r, color: '#38B8F3', fillColor: 'transparent', weight: 0.8, opacity: 0.9, dashArray: '10, 10'
 }).addTo(radiusLayerGroup);
 }
 
 L.circle([centerLat, centerLng], {
-radius: radiusMeters, color: '#8d6e63', fillColor: '#8d6e63', fillOpacity: 0.05, weight: 1, opacity: 0.8
+radius: radiusMeters, color: '#38B8F3', fillColor: '#38B8F3', fillOpacity: 0.10, weight: 0.8, opacity: 0.9
 }).addTo(radiusLayerGroup);
 
 filialsData.forEach(target => {
