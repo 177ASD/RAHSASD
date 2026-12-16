@@ -370,7 +370,7 @@ function updateStats() {
     const expertWord = pluralize(totalExperts, 'эксперт', 'эксперта', 'экспертов');
     const filialWord = pluralize(filialsWithExperts, 'филиале', 'филиалах', 'филиалах');
     let text = `Всего ${totalFilials} филиалов, ${totalExperts} ${expertWord} в ${filialsWithExperts} ${filialWord}`;
-    if (caCount > 0) text += ` (+${caCount} в ЦА)`;
+    //if (caCount > 0) text += ` (+${caCount} в ЦА)`;
     document.getElementById('stats-text').textContent = text;
 }
 
