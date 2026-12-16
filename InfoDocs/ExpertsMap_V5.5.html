@@ -332,6 +332,7 @@ const expertsMap = {
 "Хабаровский": ["Арбузова Валентина Сергеевна", "Косова Наталья Арнольдовна", "Рог-Кустов Александр Константинович", "Рябец Василий Константинович"],
 "Хакасское ОП (Красноярский)": ["Куцаков Алексей Леонидович", "Ошаров Дмитрий Иванович", "Сиренева Наталья Владимировна"],
 "Цимлянское ОП (Ростовский)": ["Бушуева Анастасия Владимировна", "Пенькова Наталья Алексеевна"],
+"ЦА": ["Александров Сергей Олегович"],
 "Челябинский": ["Редреева Галина Николаевна"],
 "Читинское ОП (Бурятский)": ["Лазарева Анна Константиновна"],
 "Шадринское ОП (Курганский)": ["Обухов Александр Николаевич"],
@@ -362,14 +363,15 @@ function pluralize(n, one, few, many) {
 // Подсчёт и вывод статистики в шапку
 function updateStats() {
     const totalFilials = filialsData.length;
-    const filialsWithExperts = Object.keys(expertsMap).length;
+    const caList = expertsMap["ЦА"] || [];
+    const caCount = caList.length;
+    const filialsWithExperts = Object.keys(expertsMap).filter(k => k !== "ЦА").length;
     const totalExperts = Object.values(expertsMap).reduce((sum, arr) => sum + arr.length, 0);
-    
     const expertWord = pluralize(totalExperts, 'эксперт', 'эксперта', 'экспертов');
     const filialWord = pluralize(filialsWithExperts, 'филиале', 'филиалах', 'филиалах');
-    
-    document.getElementById('stats-text').textContent = 
-        `Всего  ${totalExperts} ${expertWord} в ${filialsWithExperts} ${filialWord}`;
+    let text = `Всего ${totalFilials} филиалов, ${totalExperts} ${expertWord} в ${filialsWithExperts} ${filialWord}`;
+    if (caCount > 0) text += ` (+${caCount} в ЦА)`;
+    document.getElementById('stats-text').textContent = text;
 }
 
 updateStats();
